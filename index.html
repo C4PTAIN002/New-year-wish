@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An English Happy New Year 2027 greeting page. Tap through short wishes on a pastel sky with floating balloons while fireworks burst where you touch.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--sky:#ffd9c7;--deep:#e6dcff;--text:#3b2150;--gold:#b52d6b;--rose:#b52d6b;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--deep),var(--sky));color:var(--text);font-family:Kalam,cursive;overflow:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 28px}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);line-height:1.2;margin:0;color:var(--gold)}
+p{font-size:1.35rem;line-height:1.7;max-width:22em;min-height:5.2em;margin:18px 0 28px}
+button{font:700 1.15rem Kalam,cursive;background:var(--rose);color:#fff;border:0;border-radius:40px;padding:12px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+h1,p{animation:pop .6s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.bal{position:fixed;bottom:-80px;font-size:2.4rem;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translate(30px,-120vh) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){h1,p{animation:none}.bal{display:none}}
+#l{margin-top:14px;animation:wob 1.2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.08)}}
+#o{position:fixed;inset:0;background:rgba(59,33,80,.65);display:flex;align-items:center;justify-content:center;padding:20px}
+#o[hidden],#l[hidden]{display:none}
+#o div{background:#fffaf0;color:#3b2150;border-radius:16px;padding:22px;max-width:420px;max-height:85%;overflow:auto;text-align:left;font-size:1.15rem;line-height:1.6;transform-origin:top;animation:unfold .9s ease both}
+@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-90deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#l,#o div{animation:none}}
+h1{font-size:clamp(2.8rem,13vw,5.5rem)}
+p{font-size:1.55rem}
+main{justify-content:safe center;overflow-y:auto}
+#b{font-size:1.35rem;padding:14px 36px;flex:none}
+#l{position:relative;flex:none;width:250px;height:155px;padding:0;margin-top:22px;border-radius:10px;background:#f3b9c9;color:#3b2150;overflow:hidden;box-shadow:0 8px 24px rgba(59,33,80,.3)}
+#l i{position:absolute;left:0;top:0;width:100%;height:58%;background:#e58fab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+#l.open i{transform:scaleY(.05)}
+#l span{position:absolute;left:0;right:0;bottom:18px}
+#m{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;font-size:.9rem;padding:6px 14px}
+#m[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<h1 id="h">Hey Ananda, got a minute?</h1>
+<p id="t" aria-live="polite">I made a little something for you ✨</p>
+<button id="b">Open it 🎁</button>
+<button id="l" hidden aria-label="Open the letter"><i></i><span>💌 Tap to open</span></button>
+<button id="m" hidden>🔊 Sound on</button>
+</main>
+<section id="o" role="dialog" aria-label="Letter" hidden><div>
+<b>Dear Ananda,</b><br><br>Before 2027 begins, I just wanted to say that I’m glad I know you. I hope this year is kind to you, gives you reasons to laugh, and brings you closer to everything you’re working for. Whatever it brings, I’m cheering for you.<br><br>Happy New Year! 🎆<br><br><button id="x">Close</button></div></section>
+<script>
+const s=[
+["Happy New Year, Ananda! 🎆","May the new year bring you lots of happiness and good news."],
+["Your 2027 forecast 🔮","100% chance of big smiles, frequent bursts of good news, and stress that completely forgets your address."],
+["And the award goes to… 🏆","Ananda, for making ordinary days a little brighter. The crowd goes wild!"],
+["Little wishes 🌷","Peaceful mornings, proud moments, funny memories and people who treat you well."],
+["A toast to you 🥂","To new places, new skills, new stories and the same lovely you."],
+["A little note 💌","A new year is like a blank diary. I hope every page holds a lovely memory for you, the hard days pass quickly and the good ones stay a little longer. Keep laughing, keep growing, and believe in yourself as much as you deserve to."],
+["That’s all 😊","You’re pretty great just the way you are. Happy New Year, once again! 💛"],
+["One last thing, Ananda 🌠","Close your eyes, make one wish for 2027, then tap anywhere and light up the sky. I hope it comes true!"]];
+for(let k=0;k<9;k++){const e=document.createElement('span');e.className='bal';e.setAttribute('aria-hidden','true');e.textContent=['🎈','🌸','✨'][k%3];e.style.left=(k*11+3)+'%';e.style.animationDuration=(8+k%4*2)+'s';e.style.animationDelay=(-k*1.7)+'s';document.body.prepend(e)}
+let i=0,ac,bus,mute=false,n=0;
+function tone(f,w,d,v,type){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+w;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+Math.min(d/3,1));g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g);g.connect(bus);o.start(a);o.stop(a+d)}
+function pop(f,w){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+w;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(f*2.6,a+.12);g.gain.setValueAtTime(.18,a);g.gain.exponentialRampToValueAtTime(.0001,a+.15);o.connect(g);g.connect(bus);o.start(a);o.stop(a+.16)}
+function music(){const c=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]][(n/8|0)%4],k=n%8;if(k===0){c.forEach(f=>tone(f,0,4.5,.035));tone(c[0]/2,0,4.5,.08)}n++}
+function start(){if(ac){ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();ac.resume();
+bus=ac.createDynamicsCompressor();bus.connect(ac.destination);
+const dl=ac.createDelay(),fb=ac.createGain();dl.delayTime.value=.33;fb.gain.value=.28;bus.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(ac.destination);
+setInterval(()=>{if(!document.hidden&&ac.state==='running')music()},500);document.getElementById('m').hidden=false}
+const h=document.getElementById('h'),t=document.getElementById('t'),b=document.getElementById('b'),c=document.getElementById('c'),x=c.getContext('2d');
+let P=[],run=false;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener('resize',size);
+function boom(px,py){
+pop(320+Math.random()*200,0);pop(520+Math.random()*200,.09);
+if(calm)return;
+const col=['#e5890a','#e0457f','#1f8fc4','#7b4fd6'][Math.random()*4|0];
+for(let k=0;k<50;k++){const a=Math.random()*6.28,v=1+Math.random()*4;P.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,col})}
+if(!run){run=true;tick()}}
+function tick(){
+x.clearRect(0,0,c.width,c.height);
+P=P.filter(p=>p.l>0);
+for(const p of P){p.x+=p.a;p.y+=p.b;p.b+=.05;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+if(P.length)requestAnimationFrame(tick);else run=false}
+const rnd=()=>boom(innerWidth*(.15+Math.random()*.7),innerHeight*(.1+Math.random()*.35));
+b.onclick=()=>{
+start();pop(420,0);
+if(i===s.length){i=0}
+h.textContent=s[i][0];t.textContent=s[i][1];i++;
+for(const e of [h,t]){e.style.animation='none';e.offsetWidth;e.style.animation=''}
+b.textContent=i===s.length?'Watch again 🔁':'Next ➜';
+rnd();setTimeout(rnd,300);
+document.getElementById('l').hidden=i!==4;
+b.hidden=i===4;
+if(i===s.length)for(let k=1;k<8;k++)setTimeout(rnd,k*400)};
+const o=document.getElementById('o');
+const l=document.getElementById('l'),mb=document.getElementById('m');
+l.onclick=()=>{l.classList.add('open');[360,480,600].forEach((f,k)=>pop(f,k*.1));setTimeout(()=>{o.hidden=false;l.classList.remove('open');rnd()},600)};
+mb.onclick=()=>{mute=!mute;mb.textContent=mute?'🔇 Sound off':'🔊 Sound on'};
+document.getElementById('x').onclick=()=>{o.hidden=true;b.hidden=false};
+addEventListener('pointerdown',e=>{if(e.target!==b)boom(e.clientX,e.clientY)});
+</script>
+</body>
+</html>
